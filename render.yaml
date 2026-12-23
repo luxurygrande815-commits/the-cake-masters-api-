@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: the-cake-masters-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    disk:
+      name: bakery-permanent-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /app/data/bakery.db
+      - key: UPLOADS_DIR
+        value: /app/data/uploads
+      - key: BACKUP_DIR
+        value: /app/data/backups
